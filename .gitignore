@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Saved login tokens and scratch notes
+storefront/access
+store/untitled.eyJ
+E214-5775
+# Python and tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data and generated files
+db.sqlite3
+media/
+celerybeat-schedule

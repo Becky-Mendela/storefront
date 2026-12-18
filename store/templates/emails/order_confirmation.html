@@ -1,0 +1,22 @@
+{% block subject %}Your order #{{ order.id }} has been placed{% endblock %}
+
+{% block text_body %}
+Hi {{ user.first_name|default:user.username }},
+
+Thank you for your order #{{ order.id }}.
+{% for item in order.items.all %}
+- {{ item.quantity }} x {{ item.product.title }} at ${{ item.unit_price }} each{% endfor %}
+
+We'll let you know when it ships.
+{% endblock %}
+
+{% block html_body %}
+<h1>Thank you, {{ user.first_name|default:user.username }}!</h1>
+<p>Your order <strong>#{{ order.id }}</strong> has been placed.</p>
+<ul>
+  {% for item in order.items.all %}
+    <li>{{ item.quantity }} &times; {{ item.product.title }}: ${{ item.unit_price }} each</li>
+  {% endfor %}
+</ul>
+<p>We'll let you know when it ships.</p>
+{% endblock %}
