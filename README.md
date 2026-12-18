@@ -3,25 +3,6 @@
 A REST API for an online store, built with Django and Django REST Framework.
 It covers products, collections, carts, orders, customers and reviews, with JWT login.
 
-## What I added
-
-**Bug fixes**
-- **Placing an order always failed.** A typo deleted the cart by the literal text `'cart_id'` instead of the real ID, which raised an error and rolled back every order. Fixed, with tests.
-- **Customer order history showed the wrong customer.** It used the user's ID as the customer's ID and ignored the ID in the URL. It now looks up the right customer, and only lets customers see their own history (staff need the "Can view history" permission).
-- **Requests for missing products or carts crashed with 500 errors**, and failed image uploads left stray files on disk. They now return `404 Not Found`, including for badly formatted IDs.
-
-**Security**
-- **Reviews and product images were open to anyone.** Visitors who weren't logged in could edit or delete them. Product images are now staff-only. Reviews are linked to the account that wrote them: authors can edit or delete their own, and staff can moderate any.
-- **Review names can't be faked.** A review's name now comes from the author's account instead of free text, so nobody can post as "Store Manager" or as another customer.
-- **Secrets moved out of the code.** The secret key and database password now live in a `.env` file that is never committed, with `.env.example` documenting the settings.
-
-**New feature**
-- **Order confirmation emails.** After an order is saved, a Celery background task emails the customer a summary of their items. It's queued with `transaction.on_commit`, so a failed order never sends an email, and if Redis is down the order still succeeds and admins get an error report.
-
-**Testing and tidying**
-- **52 new pytest tests** (57 in total) covering orders, carts, customer history, reviews, product images, permissions and the email feature. They test behaviour through the API, the way a real client would.
-- Completed `requirements.txt`, added a `.gitignore`, and switched the tests to the project's custom `User` model.
-
 ## Requirements
 
 - Python 3.14
